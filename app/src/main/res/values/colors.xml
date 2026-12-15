@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <color name="planner_background">#F5F8FC</color>
+    <color name="planner_surface">#FFFFFF</color>
+    <color name="planner_title">#17324D</color>
+    <color name="planner_body">#41566B</color>
+    <color name="planner_status">#176B58</color>
+</resources>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+            android:text="@string/app_name" android:textSize="28sp" android:textColor="@color/planner_title" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+            android:text="@string/welcome" android:textSize="16sp" android:textColor="@color/planner_body" />
+        <ProgressBar android:id="@+id/dashboard_loading" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" android:contentDescription="@string/dashboard_loading" />
+        <TextView android:id="@+id/dashboard_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+            android:text="@string/dashboard_empty" android:textSize="16sp" android:textColor="@color/planner_body" android:visibility="gone" />
+        <com.google.android.material.card.MaterialCardView android:id="@+id/dashboard_total_card"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:minHeight="64dp"
+            android:clickable="true" android:focusable="true" android:enabled="false" android:importantForAccessibility="yes"
+            app:cardBackgroundColor="@color/planner_surface" app:cardCornerRadius="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:gravity="center_vertical" android:orientation="horizontal" android:importantForAccessibility="noHideDescendants">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:text="@string/total_assignments" android:textSize="16sp" android:textColor="@color/planner_title" android:textStyle="bold" />
+                <TextView android:id="@+id/dashboard_total_count" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp" android:textSize="28sp" android:textColor="@color/planner_title" android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/dashboard_upcoming_card"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:minHeight="64dp"
+            android:clickable="true" android:focusable="true" android:enabled="false" android:importantForAccessibility="yes"
+            app:cardBackgroundColor="@color/planner_surface" app:cardCornerRadius="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:gravity="center_vertical" android:orientation="horizontal" android:importantForAccessibility="noHideDescendants">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:text="@string/upcoming" android:textSize="16sp" android:textColor="@color/planner_title" android:textStyle="bold" />
+                <TextView android:id="@+id/dashboard_upcoming_count" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp" android:textSize="28sp" android:textColor="@color/planner_title" android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/dashboard_overdue_card"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:minHeight="64dp"
+            android:clickable="true" android:focusable="true" android:enabled="false" android:importantForAccessibility="yes"
+            app:cardBackgroundColor="@color/planner_surface" app:cardCornerRadius="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:gravity="center_vertical" android:orientation="horizontal" android:importantForAccessibility="noHideDescendants">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:text="@string/overdue" android:textSize="16sp" android:textColor="@color/planner_title" android:textStyle="bold" />
+                <TextView android:id="@+id/dashboard_overdue_count" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp" android:textSize="28sp" android:textColor="@color/planner_title" android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/dashboard_completed_card"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:minHeight="64dp"
+            android:clickable="true" android:focusable="true" android:enabled="false" android:importantForAccessibility="yes"
+            app:cardBackgroundColor="@color/planner_surface" app:cardCornerRadius="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:gravity="center_vertical" android:orientation="horizontal" android:importantForAccessibility="noHideDescendants">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:text="@string/completed" android:textSize="16sp" android:textColor="@color/planner_title" android:textStyle="bold" />
+                <TextView android:id="@+id/dashboard_completed_count" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp" android:textSize="28sp" android:textColor="@color/planner_title" android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.button.MaterialButton android:id="@+id/add_assignment" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/add_assignment" app:icon="@drawable/ic_add" />
+    </LinearLayout>
+</ScrollView>

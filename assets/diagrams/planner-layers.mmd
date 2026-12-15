@@ -1,0 +1,12 @@
+flowchart TD
+    UI["MainActivity, AssignmentEditActivity and fragments/dialogs"] --> VM["Course, editor, list and dashboard ViewModels"]
+    VM --> Repo["PlannerRepository"]
+    Repo --> Writer["Serialized write executor"]
+    Writer --> DAO["CourseDao and AssignmentDao"]
+    DAO --> DB["PlannerDatabase / Room / SQLite"]
+    DB --> Entities["courses and assignments"]
+    DAO -->|observable reads| VM
+    Repo -->|pending / success / error| VM
+    VM -->|render state| UI
+    classDef focus stroke:#0891b2,stroke-width:2px;
+    class Repo,DB focus;

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/assignments"
+        android:textSize="28sp" android:textStyle="bold" android:textColor="@color/planner_title" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/add_assignment" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/add_assignment" app:icon="@drawable/ic_add" />
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/assignment_filters" android:layout_width="match_parent" android:layout_height="wrap_content"
+        app:singleSelection="true" app:selectionRequired="true" app:checkedChip="@id/filter_all" app:chipSpacingHorizontal="8dp">
+        <com.google.android.material.chip.Chip android:id="@+id/filter_all" style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp"
+            android:text="@string/assignment_filter_all" android:checkable="true" app:ensureMinTouchTargetSize="true" />
+        <com.google.android.material.chip.Chip android:id="@+id/filter_upcoming" style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp"
+            android:text="@string/upcoming" android:checkable="true" app:ensureMinTouchTargetSize="true" />
+        <com.google.android.material.chip.Chip android:id="@+id/filter_overdue" style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp"
+            android:text="@string/overdue" android:checkable="true" app:ensureMinTouchTargetSize="true" />
+        <com.google.android.material.chip.Chip android:id="@+id/filter_completed" style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp"
+            android:text="@string/completed" android:checkable="true" app:ensureMinTouchTargetSize="true" />
+    </com.google.android.material.chip.ChipGroup>
+    <ProgressBar android:id="@+id/assignment_list_loading" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" />
+    <TextView android:id="@+id/assignment_list_empty" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:gravity="center" android:padding="24dp" android:text="@string/assignment_empty_all" android:textSize="18sp" android:textColor="@color/planner_body" android:visibility="gone" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/assignment_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:clipToPadding="false" android:paddingTop="8dp" android:paddingBottom="8dp" android:visibility="gone" />
+</LinearLayout>

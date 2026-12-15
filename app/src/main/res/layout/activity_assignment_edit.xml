@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/assignment_editor_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/assignment_toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:titleTextColor="@color/planner_title" />
+    <ScrollView android:id="@+id/assignment_form_scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="24dp" android:orientation="vertical">
+            <ProgressBar android:id="@+id/assignment_editor_progress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone" />
+            <TextView android:id="@+id/assignment_editor_error" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/colorError" android:accessibilityLiveRegion="polite" android:visibility="gone" />
+            <LinearLayout android:id="@+id/assignment_no_courses" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/assignment_no_courses" android:textSize="16sp" android:textColor="@color/planner_body" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/assignment_go_courses" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/assignment_go_courses" />
+            </LinearLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/assignment_title_field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/assignment_title" app:counterEnabled="true" app:counterMaxLength="150">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/assignment_title_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" android:maxLines="2" android:minHeight="56dp" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/assignment_course" android:textSize="16sp" android:textColor="@color/planner_title" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/assignment_course_button" style="?attr/materialButtonOutlinedStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:text="@string/assignment_choose_course" />
+            <TextView android:id="@+id/assignment_course_error" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/colorError" android:accessibilityLiveRegion="polite" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/assignment_due_date" android:textSize="16sp" android:textColor="@color/planner_title" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/assignment_date_button" style="?attr/materialButtonOutlinedStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:text="@string/assignment_choose_date" />
+            <TextView android:id="@+id/assignment_date_error" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/colorError" android:accessibilityLiveRegion="polite" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/assignment_priority_button" android:text="@string/assignment_priority_default" android:accessibilityLiveRegion="polite" style="?attr/materialButtonOutlinedStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" />
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/assignment_notes_field" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:hint="@string/assignment_notes" app:counterEnabled="true" app:counterMaxLength="2000">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/assignment_notes_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences|textMultiLine" android:gravity="top|start" android:minLines="3" android:minHeight="96dp" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/assignment_save" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:minHeight="56dp" android:text="@string/assignment_save" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

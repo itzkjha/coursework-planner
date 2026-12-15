@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <style name="Base.Theme.CourseworkPlanner" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorSecondaryContainer">#244E46</item>
+        <item name="android:windowBackground">@color/planner_background</item>
+        <item name="colorPrimary">@color/planner_status</item>
+        <item name="colorOnSurface">@color/planner_title</item>
+        <item name="colorSurface">@color/planner_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

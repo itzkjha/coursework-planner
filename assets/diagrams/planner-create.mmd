@@ -1,0 +1,27 @@
+sequenceDiagram
+    actor User
+    participant UI as AssignmentEditActivity
+    participant VM as AssignmentEditViewModel
+    participant Repo as PlannerRepository
+    participant Worker as Write executor
+    participant DAO as AssignmentDao / Room
+    User->>UI: Enter course, title, date and priority and save
+    UI->>VM: Update draft and request save
+    VM->>VM: Validate draft and guard pending save
+    alt Invalid draft
+        VM-->>UI: Validation errors and keep draft
+    else Valid draft
+        VM->>Repo: insertAssignment(snapshot)
+        Repo-->>VM: LiveData initially PENDING
+        Repo->>Worker: Queue transaction
+        Worker->>Worker: Validate fields, date, priority and course
+        alt Validation or database failure
+            Worker-->>VM: OperationResult ERROR
+            VM-->>UI: Keep draft and show failure
+        else Successful transaction
+            Worker->>DAO: Insert with timestamps
+            DAO-->>Worker: Persisted row ID
+            Worker-->>VM: OperationResult SUCCESS
+            VM-->>UI: Confirm saved state
+        end
+    end
