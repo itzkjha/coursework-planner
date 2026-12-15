@@ -57,3 +57,5 @@ The recording shows saving and redisplaying the assignment; persistence across a
 <img src="assets/planner-editor.png" width="220" alt="Genuine assignment editor with selected due date and High priority">
 <img src="assets/planner-completed.png" width="220" alt="Genuine Completed filter after marking the new assignment complete">
 </p>
+
+GitHub presents the MP4 as a file page rather than an inline player. [Download or open the MP4](https://github.com/itzkjha/coursework-planner/raw/refs/heads/main/assets/planner-demo.mp4); the genuine preview above links to its file page.
