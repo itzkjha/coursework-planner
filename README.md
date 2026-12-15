@@ -1,5 +1,7 @@
 # Coursework Planner
 
+[![Verify](https://github.com/itzkjha/coursework-planner/actions/workflows/verify.yml/badge.svg)](https://github.com/itzkjha/coursework-planner/actions/workflows/verify.yml)
+
 **Offline Android · Java · Room · Lifecycle-aware UI**
 
 A local coursework organizer by Krishna Jha for tracking courses, assignments and deadlines without an account or server. A dashboard summarizes total, upcoming, overdue and completed work.
@@ -32,7 +34,7 @@ Activities/fragments use ViewModels, a repository, Room DAO interfaces and SQLit
 
 After original launcher branding: **build passed; 10 unit tests and 48 instrumentation tests passed; lint reported 0 errors and 36 warnings**. A regression verifies completed writes clear pending IDs even without a screen observer. It does not establish durable delivery of every concurrent notification.
 
-[Exact results and historical checks](docs/verification.md) · [CI, not yet hosted](docs/ci.md) · [Dependencies](docs/dependencies.md)
+[Exact results and historical checks](docs/verification.md) · [Hosted CI](docs/ci.md) · [Dependencies](docs/dependencies.md)
 
 ## Decisions and limits
 
